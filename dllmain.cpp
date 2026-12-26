@@ -83,7 +83,6 @@ void InstallPatches() // Register Pre and Post patches here
 	if (LHCore::pInstallPostPatch != nullptr)
 	{
 		LHCore::pInstallPostPatch(CodePostPatch);
-        Misc::Print("Installed patch method(s)", CLR_GREEN);
 	}
 
     // All things related to config file
@@ -91,13 +90,11 @@ void InstallPatches() // Register Pre and Post patches here
     {
         if (Config::KeySectionExists(cfgFilename, SectionName, KeyNameSnowIntensity)) {
             // Read the value
-            Misc::PrintDbg("Reading config values", __FUNCTION__, __LINE__, CLR_GREEN);
             SnowIntensity = float(Config::ReadIntFromIni(cfgFilename, SectionName, KeyNameSnowIntensity, 8.0));
         }
         else
         {
             // Write a default value
-            Misc::PrintDbg("Writing default values to config", __FUNCTION__, __LINE__, CLR_GRAY);
             Config::WriteIniValue(cfgFilename, SectionName, KeyNameSnowIntensity, std::to_string(SnowIntensity));
         }
     }
